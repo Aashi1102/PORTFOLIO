@@ -14,13 +14,18 @@ import {
   Terminal,
   X,
   Download,
+  Code2,
+  Ticket,
+  Scan,
+  TrendingUp,
+  Home,
+  Users,
 } from 'lucide-react';
 import {
   PROJECTS,
   PROJECT_CATEGORIES,
   ProjectCategory,
   ProjectItem,
-  ALSO_BUILT_PROJECTS,
   EXPERIENCES,
   ExperienceItem,
   HACKATHONS,
@@ -417,31 +422,140 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             ))}
           </div>
 
-          {/* Compact "Also Built" Strip */}
-          <div className="mt-8 rounded-xl bg-[#0D0E22]/80 backdrop-blur-md border border-purple-500/25 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="type-section-label uppercase text-[#22D3EE] mr-1 whitespace-nowrap">
-                Also Built:
-              </span>
-              {ALSO_BUILT_PROJECTS.map((item) => (
-                <span
-                  key={item}
-                  className="px-3 py-1.5 rounded-lg badge-violet type-tech-label text-[#E2E8F0] whitespace-nowrap"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
+          {/* "Also Built" Purple & Gold Showcase Card */}
+          <div className="mt-10 relative rounded-[22px] p-[1px] bg-gradient-to-tr from-[#FBBF24]/55 via-[#8B5CF6]/45 to-[#A855F7]/75 shadow-[0_0_45px_rgba(139,92,246,0.16)]">
+            {/* Subtle bottom-left golden light gleam */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-[1px] left-[16%] w-40 h-[2px] bg-gradient-to-r from-transparent via-[#FDE68A] to-transparent blur-[0.5px]"
+            />
 
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#11122B] hover:bg-[#8B5CF6]/20 text-[#22D3EE] border border-purple-500/35 hover:border-cyan-400/50 type-btn whitespace-nowrap shrink-0 transition-all"
-            >
-              <span>View All 15+ Projects on GitHub</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
+            <div className="rounded-[21px] bg-gradient-to-br from-[#0F0C24]/95 via-[#0B0A1D]/95 to-[#130C28]/95 backdrop-blur-md p-6 sm:p-8">
+              {/* Header: </> Gold Icon + Vertical Accent Divider + Also Built */}
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2B201C] via-[#1C1626] to-[#141022] border border-amber-400/25 shadow-[0_0_18px_rgba(251,191,36,0.12)] flex items-center justify-center shrink-0">
+                  <Code2 className="w-5 h-5 text-[#FBBF24]" aria-hidden="true" />
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="w-[2px] h-10 rounded-full bg-gradient-to-b from-[#A855F7]/75 via-[#A855F7]/35 to-[#FBBF24]/85 shrink-0"
+                />
+
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-tight text-[#F8FAFC]">
+                    Also <span className="text-[#FBBF24]">Built</span>
+                  </h3>
+                  <p className="mt-0.5 font-sans text-sm text-[#94A3B8]">
+                    More projects and experiments I&apos;ve worked on
+                  </p>
+                </div>
+              </div>
+
+              {/* 5 Mini Project Tiles */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                {[
+                  {
+                    title: 'Support Ticket Classification',
+                    Icon: Ticket,
+                    iconClass: 'text-[#A855F7]',
+                    boxedIcon: false,
+                  },
+                  {
+                    title: 'SmileSense (OpenCV)',
+                    Icon: Scan,
+                    iconClass: 'text-[#A855F7]',
+                    boxedIcon: false,
+                  },
+                  {
+                    title: 'Sales Forecasting',
+                    Icon: TrendingUp,
+                    iconClass: 'text-[#FB923C]',
+                    boxedIcon: false,
+                  },
+                  {
+                    title: 'House Price Prediction',
+                    subtitle: '(FastAPI + Docker)',
+                    Icon: Home,
+                    iconClass: 'text-[#FBBF24]',
+                    boxedIcon: true,
+                  },
+                  {
+                    title: 'HR Analytics',
+                    subtitle: '(Power BI)',
+                    Icon: Users,
+                    iconClass: 'text-[#A855F7]',
+                    boxedIcon: false,
+                  },
+                ].map(({ title, subtitle, Icon, iconClass, boxedIcon }) => (
+                  <div
+                    key={title}
+                    className="group/item rounded-xl bg-[#13102B]/85 border border-purple-500/30 hover:border-amber-400/50 hover:bg-[#191438]/90 hover:-translate-y-0.5 hover:shadow-[0_0_22px_rgba(168,85,247,0.18)] transition-all duration-200 px-4 py-3.5 flex items-center gap-3.5"
+                  >
+                    <div
+                      className={`flex items-center justify-center shrink-0 ${
+                        boxedIcon
+                          ? 'w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/20'
+                          : 'w-8 h-8'
+                      }`}
+                    >
+                      <Icon className={`w-5 h-5 ${iconClass}`} aria-hidden="true" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="font-display text-[14.5px] sm:text-[15px] font-semibold text-[#F8FAFC] leading-snug tracking-[-0.01em] group-hover/item:text-white transition-colors">
+                        {title}
+                      </p>
+                      {subtitle && (
+                        <p className="mt-0.5 font-sans text-xs sm:text-[13px] text-[#94A3B8]">
+                          {subtitle}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Full-Width Gold-Bordered GitHub CTA Banner */}
+              <a
+                href={SOCIAL_LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/gh mt-6 relative block rounded-xl p-[1px] bg-gradient-to-r from-[#FBBF24]/75 via-[#A855F7]/50 to-[#FBBF24]/80 hover:from-[#FDE68A] hover:via-[#C084FC]/70 hover:to-[#FDE68A] shadow-[0_0_24px_rgba(251,191,36,0.12)] hover:shadow-[0_0_32px_rgba(251,191,36,0.24)] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
+              >
+                {/* Top-right warm golden accent flare */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-[1px] right-[12%] w-28 h-[2px] bg-gradient-to-r from-transparent via-[#FEF08A] to-transparent"
+                />
+
+                <span className="rounded-[11px] bg-gradient-to-r from-[#181326]/95 via-[#131026]/95 to-[#1C1523]/95 group-hover/gh:from-[#21192D] group-hover/gh:via-[#181430] group-hover/gh:to-[#241B26] px-5 py-3.5 flex items-center justify-center gap-3.5 transition-all duration-200">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 fill-[#FBBF24] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+
+                  <span
+                    aria-hidden="true"
+                    className="w-px h-5 bg-purple-400/30 shrink-0"
+                  />
+
+                  <span className="inline-flex items-center gap-1.5 font-display text-[15px] sm:text-base font-semibold text-[#F8FAFC]">
+                    <span>
+                      Explore My Projects on{' '}
+                      <span className="text-[#FBBF24]">GitHub</span>
+                    </span>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-[#FBBF24] transition-transform duration-200 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </span>
+              </a>
+            </div>
           </div>
         </Reveal>
       </div>
